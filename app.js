@@ -22,6 +22,12 @@ const mapUpload=document.querySelector('#mapUpload'), mapImage=document.querySel
 let mapUrl=null;
 mapUpload.addEventListener('change',event=>{
   const file=event.target.files?.[0]; if(!file)return;
+  if(!file.type.startsWith('image/')){
+    mapUpload.value='';
+    document.querySelector('#mapPlaceholder').innerHTML='<span class="crosshair">!</span><p>Unsupported file</p><small>Choose an image file to begin</small>';
+    return;
+  }
+  mapPlaceholder.innerHTML='<span class="crosshair">＋</span><p>Season map workspace</p><small>Upload a map image to begin</small>';
   if(mapUrl)URL.revokeObjectURL(mapUrl);
   mapUrl=URL.createObjectURL(file);mapImage.src=mapUrl;mapImage.hidden=false;mapPlaceholder.hidden=true;
 });

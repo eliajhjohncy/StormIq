@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b1110">
   <meta name="description" content="StormIQ — Fortnite competitive storm planning and tournament tools.">
   <title>StormIQ — Competitive Intelligence</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,7 +41,7 @@
             <span class="crosshair">＋</span><p>Season map workspace</p><small>Upload a map image to begin</small>
           </div>
           <img id="mapImage" alt="Uploaded Fortnite season map" hidden>
-          <svg id="zoneLayer" class="zone-layer" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-label="Storm zone markers"></svg>
+          <svg id="zoneLayer" class="zone-layer" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid meet" aria-label="Storm zone markers"></svg>
         </div>
         <aside class="zone-panel">
           <p class="eyebrow">CURRENT STEP</p>
@@ -67,7 +68,7 @@
       </div>
       <div class="calculation">
         <p class="eyebrow">REQUIRED AVERAGE</p>
-        <strong id="requiredAverage">40.0</strong><span>points per game</span>
+        <strong id="requiredAverage" aria-live="polite">40.0</strong><span>points per game</span>
         <p id="plannerMessage" class="muted">You need 200 more points across 5 games.</p>
       </div>
     </section>
@@ -80,6 +81,7 @@
     </section>
   </main>
   <footer><a class="brand" href="#"><span class="brand-mark">S</span> STORM<span>IQ</span></a><p>Independent Fortnite planning tools. Not affiliated with Epic Games.</p></footer>
+  <noscript>StormIQ needs JavaScript to update the tournament calculator and storm controls.</noscript>
   <script src="app.js"></script>
 </body>
 </html>
