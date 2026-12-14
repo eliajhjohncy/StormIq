@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1110">
+  <meta name="description" content="StormIQ — Fortnite competitive storm planning and tournament tools.">
+  <title>StormIQ — Competitive Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="StormIQ home"><span class="brand-mark">S</span> STORM<span>IQ</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#storm">Storm Lab</a><a href="#planner">Tournament Planner</a><a href="#regions">Regions</a>
+    </nav>
+    <span class="live-indicator"><i></i> PLANNING MODE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">FORTNITE COMPETITIVE INTELLIGENCE</p>
+      <h1>Read the zone.<br><em>Own the endgame.</em></h1>
+      <p class="intro">A focused workspace for storm planning, tournament math, and smarter rotations.</p>
+      <a class="text-link" href="#storm">Open Storm Lab <span>→</span></a>
+    </section>
+
+    <section id="storm" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / STORM LAB</p><h2>Storm sequence</h2></div>
+        <p class="muted">Load a map image, then mark and review each zone. Predictions are manual planning aids in this version.</p>
+      </div>
+      <div class="toolbar">
+        <label class="upload-control">Upload season map<input id="mapUpload" type="file" accept="image/*"></label>
+        <button id="clearMap" class="quiet-button" type="button">Remove map</button>
+      </div>
+      <div class="map-workspace">
+        <div class="map-stage" id="mapStage">
+          <div class="map-placeholder" id="mapPlaceholder">
+            <span class="crosshair">＋</span><p>Season map workspace</p><small>Upload a map image to begin</small>
+          </div>
+          <img id="mapImage" alt="Uploaded Fortnite season map" hidden>
+          <svg id="zoneLayer" class="zone-layer" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-label="Storm zone markers"></svg>
+        </div>
+        <aside class="zone-panel">
+          <p class="eyebrow">CURRENT STEP</p>
+          <div class="zone-number" id="zoneNumber">01</div>
+          <h3 id="zoneTitle">Storm 1</h3>
+          <p class="muted" id="zoneDescription">Start by reviewing the first storm location on your uploaded map.</p>
+          <div class="zone-actions"><button id="prevZone" aria-label="Previous storm">←</button><span id="zoneCount">01 / 12</span><button id="nextZone" aria-label="Next storm">→</button></div>
+          <p class="tiny">Use the arrows to move through Storms 1–12.</p>
+        </aside>
+      </div>
+      <p class="hint">Map note: StormIQ does not currently fetch official live Fortnite storm data or generate verified storm predictions. Add trusted map data and zone information as it becomes available.</p>
+    </section>
+
+    <section id="planner" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / TOURNAMENT PLANNER</p><h2>Calculate your path</h2></div>
+        <p class="muted">Enter your current tournament situation to calculate the average points needed per remaining game.</p>
+      </div>
+      <div class="planner-fields">
+        <label>Current points<input id="currentPoints" type="number" min="0" value="0"></label>
+        <label>Target points<input id="targetPoints" type="number" min="0" value="200"></label>
+        <label>Games remaining<input id="gamesLeft" type="number" min="0" value="5"></label>
+        <label>Region<select id="regionSelect"><option>NA East</option><option>NA West</option><option>Europe</option><option>Asia</option><option>Oceania</option><option>Middle East</option></select></label>
+      </div>
+      <div class="calculation">
+        <p class="eyebrow">REQUIRED AVERAGE</p>
+        <strong id="requiredAverage">40.0</strong><span>points per game</span>
+        <p id="plannerMessage" class="muted">You need 200 more points across 5 games.</p>
+      </div>
+    </section>
+
+    <section id="regions" class="section">
+      <div class="section-heading"><div><p class="eyebrow">03 / COMPETITIVE COVERAGE</p><h2>Every region</h2></div><p class="muted">Region selection for tournament planning.</p></div>
+      <div class="region-list">
+        <span>NA East</span><span>NA West</span><span>Europe</span><span>Asia</span><span>Oceania</span><span>Middle East</span>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">S</span> STORM<span>IQ</span></a><p>Independent Fortnite planning tools. Not affiliated with Epic Games.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
